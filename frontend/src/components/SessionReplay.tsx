@@ -13,11 +13,16 @@ export default function SessionReplay({ traceId }: SessionReplayProps) {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    let cancelled = false;
+
     setLoading(true);
+    setError(null);
     getReplay(traceId, currentTurn)
-      .then(setData)
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
+      .then((result) => { if (!cancelled) setData(result); })
+      .catch((err) => { if (!cancelled) setError(err.message); })
+      .finally(() => { if (!cancelled) setLoading(false); });
+
+    return () => { cancelled = true; };
   }, [traceId, currentTurn]);
 
   if (loading) return <div className="text-gray-500 py-8 text-center">Loading turn {currentTurn}...</div>;

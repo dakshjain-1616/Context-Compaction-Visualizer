@@ -105,7 +105,7 @@ class TokenAnalysisResponse(BaseModel):
 
 class InfoLossItem(BaseModel):
     risk_score: float = Field(..., ge=0.0, le=1.0)
-    description: str
+    description: str = "No description provided"
     recommended_action: Optional[str] = None
 
 
@@ -115,6 +115,17 @@ class InfoLossResponse(BaseModel):
     overall_risk_score: float = 0.0
     items: list[InfoLossItem] = []
     message: Optional[str] = None
+
+
+# --- Upload Trace Response Schema ---
+
+class UploadTraceResponse(BaseModel):
+    id: str
+    name: str
+    source_format: str
+    total_turns: int
+    total_messages: int
+    total_compaction_events: int
 
 
 # --- Compare Schemas ---

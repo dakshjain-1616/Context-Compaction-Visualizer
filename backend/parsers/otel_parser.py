@@ -73,7 +73,7 @@ class OTelParser(BaseParser):
                     attr_dict[key] = val
             attributes = attr_dict
 
-        turn_number = int(attributes.get("turn_number", attributes.get("turn", 0)))
+        turn_number = self._safe_int(attributes.get("turn_number", attributes.get("turn", 0)))
         role = attributes.get("role", "")
 
         content = attributes.get("content", "") or attributes.get("message", "") or ""
@@ -154,16 +154,30 @@ class OTelParser(BaseParser):
                         ead = {}
                         for a in event_attrs:
                             if isinstance(a, dict):
-                                ead[a.get("key", "")] = a.get("value", {}).get("stringValue", "")
+                                value_obj = a.get("value", {})
+                                val = (
+                                    value_obj.get("stringValue", "")
+                                    or value_obj.get("intValue", "")
+                                    or value_obj.get("doubleValue", "")
+                                    or ""
+                                )
+                                ead[a.get("key", "")] = val
                         event_attrs = ead
                     compaction_events.append({
                         "turn_number": turn_number,
-                        "tokens_before": int(event_attrs.get("tokens_before", 0)),
-                        "tokens_after": int(event_attrs.get("tokens_after", 0)),
-                        "tokens_dropped": int(event_attrs.get("tokens_dropped", 0)),
+                        "tokens_before": self._safe_int(event_attrs.get("tokens_before", 0)),
+                        "tokens_after": self._safe_int(event_attrs.get("tokens_after", 0)),
+                        "tokens_dropped": self._safe_int(event_attrs.get("tokens_dropped", 0)),
                         "description": event_attrs.get("description", ev_name),
                         "summary": event_attrs.get("summary", ""),
                     })
+
+    @staticmethod
+    def _safe_int(value: Any, default: int = 0) -> int:
+        try:
+            return int(value)
+        except (ValueError, TypeError):
+            return default
 
     @staticmethod
     def _approx_tokens(text: str) -> int:

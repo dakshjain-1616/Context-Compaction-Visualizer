@@ -14,7 +14,10 @@ export function useD3(
     if (ref.current) {
       renderFn(ref.current);
     }
-  }, deps); // eslint-disable-line react-hooks/exhaustive-deps
+    // renderFn must be wrapped in useCallback by the caller to avoid re-running
+    // on every render. deps should include all values the renderFn closes over.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [renderFn, ...deps]);
 
   return ref;
 }

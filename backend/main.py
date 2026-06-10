@@ -2,6 +2,7 @@
 
 import json
 import logging
+import os
 from datetime import datetime, timezone
 from typing import Any, Optional
 
@@ -23,6 +24,9 @@ from backend.schemas import (
     InfoLossItem,
     CompareRequest,
     CompareResponse,
+    MessageOut,
+    CompactionEventOut,
+    UploadTraceResponse,
 )
 from backend.parsers.langsmith_parser import LangSmithParser
 from backend.parsers.otel_parser import OTelParser
@@ -38,9 +42,14 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="Context Compaction Visualizer API", version="1.0.0")
 
+_raw_origins = os.environ.get(
+    "CORS_ORIGINS", "http://localhost:5173,http://localhost:3000"
+)
+allow_origins = [o.strip() for o in _raw_origins.split(",") if o.strip()]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:3000"],
+    allow_origins=allow_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -121,7 +130,7 @@ def _store_trace(db: Session, parsed: dict, name: str, source_format: str) -> Tr
     return trace
 
 
-@app.post("/api/traces/upload")
+@app.post("/api/traces/upload", response_model=UploadTraceResponse)
 def upload_trace(
     file: UploadFile = File(...),
     format: str = Form(...),
@@ -149,7 +158,12 @@ def upload_trace(
     if not parsed.get("messages"):
         raise HTTPException(status_code=400, detail="No messages found in trace data")
 
-    trace = _store_trace(db, parsed, name or file.filename, format)
+    try:
+        trace = _store_trace(db, parsed, name or file.filename, format)
+    except Exception:
+        logger.exception("Failed to store trace")
+        raise HTTPException(status_code=500, detail="Failed to store trace in database")
+
     return {
         "id": trace.id,
         "name": trace.name,
@@ -222,7 +236,7 @@ def get_timeline(trace_id: str, db: Session = Depends(get_db)):
             dropped = 0
 
         # If this turn drops everything (red zone indicator)
-        if dropped > accumulated * 0.5:
+        if ce and dropped > ce.tokens_before * 0.5:
             retained_label = "dropped"
 
         turn_data_list.append(
@@ -273,10 +287,10 @@ def get_replay(trace_id: str, turn: int = Query(0, ge=0), db: Session = Depends(
 
     replay_turn = ReplayTurn(
         turn_number=turn,
-        messages=[m for m in messages],
+        messages=[MessageOut.model_validate(m) for m in messages],
         context_tokens_before=context_before,
         context_tokens_after=compaction.tokens_after if compaction else None,
-        compaction_event=compaction,
+        compaction_event=CompactionEventOut.model_validate(compaction) if compaction else None,
     )
 
     return ReplayResponse(
@@ -363,21 +377,16 @@ def analyze_info_loss(trace_id: str, db: Session = Depends(get_db)):
     all_items = []
     overall_risk = 0.0
 
+    all_messages = (
+        db.query(Message)
+        .filter(Message.trace_id == trace_id)
+        .order_by(Message.turn_number)
+        .all()
+    )
+
     for ce in compactions:
-        # Get messages before and after this compaction turn
-        messages_before = (
-            db.query(Message)
-            .filter(Message.trace_id == trace_id, Message.turn_number <= ce.turn_number)
-            .order_by(Message.turn_number)
-            .all()
-        )
-        messages_after = (
-            db.query(Message)
-            .filter(Message.trace_id == trace_id, Message.turn_number > ce.turn_number)
-            .order_by(Message.turn_number)
-            .limit(5)
-            .all()
-        )
+        messages_before = [m for m in all_messages if m.turn_number <= ce.turn_number]
+        messages_after = [m for m in all_messages if m.turn_number > ce.turn_number][:5]
 
         ce_dict = {
             "turn_number": ce.turn_number,

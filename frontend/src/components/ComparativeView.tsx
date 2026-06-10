@@ -45,15 +45,14 @@ export default function ComparativeView({ traces }: ComparativeViewProps) {
   const getWinLabel = (val: number, metric: string): string => {
     if (val === 0) return 'Tie';
     const better = val > 0 ? 'A' : 'B';
-    const worse = val > 0 ? 'B' : 'A';
     if (metric === 'compression_ratio') {
-      return val > 0 ? `A has better compression` : `B has better compression`;
+      return `Trace ${better} has better compression`;
     }
     if (metric === 'total_tokens') {
-      return val > 0 ? `A uses more tokens` : `B uses more tokens`;
+      return `Trace ${better} uses fewer tokens`;
     }
     if (metric === 'info_loss_risk') {
-      return val > 0 ? `B has less risk` : `A has less risk`;
+      return `Trace ${better} has less risk`;
     }
     return `Trace ${better} wins`;
   };

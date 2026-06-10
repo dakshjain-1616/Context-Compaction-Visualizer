@@ -15,11 +15,13 @@ export default function TokenAnalytics({ traceId }: TokenAnalyticsProps) {
   const barChartRef = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
+    let mounted = true;
     setLoading(true);
     getTokenAnalysis(traceId)
-      .then(setData)
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
+      .then((result) => { if (mounted) setData(result); })
+      .catch((err) => { if (mounted) setError(err.message); })
+      .finally(() => { if (mounted) setLoading(false); });
+    return () => { mounted = false; };
   }, [traceId]);
 
   const renderLineChart = useCallback(() => {

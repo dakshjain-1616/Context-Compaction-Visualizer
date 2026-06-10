@@ -146,7 +146,24 @@ class ContextAnalyzer:
     def _parse_response(self, response: Any) -> dict[str, Any]:
         """Parse Claude's response into structured analysis."""
         try:
-            content = next((b.text for b in response.content if b.type == "text"), "") if hasattr(response, "content") else str(response)
+            if hasattr(response, "content"):
+                text_blocks = [b.text for b in response.content if b.type == "text"]
+                if not text_blocks:
+                    logger.warning(
+                        "Anthropic API returned a response with no text blocks "
+                        "(content=%r, stop_reason=%r)",
+                        [b.type for b in response.content],
+                        getattr(response, "stop_reason", None),
+                    )
+                    return {
+                        "analysis_available": False,
+                        "overall_risk_score": 0.0,
+                        "items": [],
+                        "message": "API returned no text content (unexpected response shape).",
+                    }
+                content = text_blocks[0]
+            else:
+                content = str(response)
             # Extract JSON from response
             if "```json" in content:
                 json_str = content.split("```json")[1].split("```")[0].strip()

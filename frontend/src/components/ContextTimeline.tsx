@@ -17,11 +17,13 @@ export default function ContextTimeline({ traceId }: ContextTimelineProps) {
   const svgRef = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
+    let mounted = true;
     setLoading(true);
     getTimeline(traceId)
-      .then(setData)
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
+      .then((result) => { if (mounted) setData(result); })
+      .catch((err) => { if (mounted) setError(err.message); })
+      .finally(() => { if (mounted) setLoading(false); });
+    return () => { mounted = false; };
   }, [traceId]);
 
   const renderChart = useCallback(() => {
@@ -77,55 +79,44 @@ export default function ContextTimeline({ traceId }: ContextTimelineProps) {
     };
 
     const categories = ['retained', 'summarized', 'dropped'];
-    let y0: Record<string, number> = {};
 
     categories.forEach((cat) => {
       const bars = g
         .selectAll(`.bar-${cat}`)
-        .data(turns)
+        .data(stacked)
         .enter()
         .append('rect')
         .attr('class', `bar-${cat}`)
         .attr('x', (d) => xScale(String(d.turn_number))!)
         .attr('width', xScale.bandwidth())
         .attr('y', (d) => {
-          const base = cat === 'retained' ? 0 : d.retained_label === 'summarized' ? 0 : 0;
-          // Calculate stacking
-          const retainedH = d.retained_label === 'retained' ? d.total_tokens - d.dropped_tokens : 0;
-          const summarizedH = d.retained_label === 'summarized' ? d.total_tokens - d.dropped_tokens : 0;
-          const droppedH = d.dropped_tokens;
-
-          if (cat === 'retained') return yScale(retainedH);
-          if (cat === 'summarized') return yScale(retainedH + summarizedH);
-          return yScale(retainedH + summarizedH + droppedH);
+          if (cat === 'retained') return yScale(d.retained);
+          if (cat === 'summarized') return yScale(d.retained + d.summarized);
+          return yScale(d.retained + d.summarized + d.dropped);
         })
         .attr('height', (d) => {
-          let h = 0;
-          if (cat === 'retained' && d.retained_label === 'retained') h = d.total_tokens - d.dropped_tokens;
-          else if (cat === 'summarized' && d.retained_label === 'summarized') h = d.total_tokens - d.dropped_tokens;
-          else if (cat === 'dropped') h = d.dropped_tokens;
-          return innerHeight - yScale(h);
+          if (cat === 'retained') return innerHeight - yScale(d.retained);
+          if (cat === 'summarized') return innerHeight - yScale(d.summarized);
+          return innerHeight - yScale(d.dropped);
         })
         .attr('fill', colorMap[cat])
-        .attr('opacity', (d) => {
-          if (selectedTurn === null) return 0.85;
-          return d.turn_number === selectedTurn ? 1 : 0.4;
-        })
+        .attr('opacity', 0.85)
         .attr('cursor', 'pointer');
 
       // Events
       bars
         .on('mouseenter', (event: MouseEvent, d) => {
+          const turn = turns.find(t => t.turn_number === d.turn_number)!;
           const rect = svgRef.current!.getBoundingClientRect();
           setTooltip({
             x: event.clientX - rect.left,
             y: event.clientY - rect.top - 10,
-            info: d,
+            info: turn,
           });
         })
         .on('mouseleave', () => setTooltip(null))
         .on('click', (_event: MouseEvent, d) => {
-          setSelectedTurn(selectedTurn === d.turn_number ? null : d.turn_number);
+          setSelectedTurn((prev) => (prev === d.turn_number ? null : d.turn_number));
         });
     });
 
@@ -171,11 +162,21 @@ export default function ContextTimeline({ traceId }: ContextTimelineProps) {
         .attr('fill', '#666')
         .text(item.label);
     });
-  }, [data, selectedTurn]);
+  }, [data]);
 
   useEffect(() => {
     renderChart();
   }, [renderChart]);
+
+  useEffect(() => {
+    if (!svgRef.current) return;
+    const svg = d3.select(svgRef.current);
+    svg.selectAll<SVGRectElement, TurnData>('rect')
+      .attr('opacity', (d) => {
+        if (selectedTurn === null) return 0.85;
+        return d.turn_number === selectedTurn ? 1 : 0.4;
+      });
+  }, [selectedTurn]);
 
   if (loading) return <div className="text-gray-500 py-8 text-center">Loading timeline...</div>;
   if (error) return <div className="text-red-500 py-8 text-center">{error}</div>;
