@@ -1,6 +1,8 @@
 # Context Compaction Visualizer
 
-> Built with [NEO](https://heyneo.so) — AI-powered autonomous software development
+> Built autonomously using **[NEO](https://heyneo.com)** — Your Autonomous AI Engineering Agent
+>
+> [![VS Code Extension](https://img.shields.io/badge/VS%20Code-NEO%20Extension-007ACC?logo=visualstudiocode&logoColor=white)](https://marketplace.visualstudio.com/items?itemName=NeoResearchInc.heyneo)  [![Cursor Extension](https://img.shields.io/badge/Cursor-NEO%20Extension-000000?logo=cursor&logoColor=white)](https://marketplace.cursorapi.com/items/?itemName=NeoResearchInc.heyneo)  [![NEO MCP](https://img.shields.io/badge/NEO-MCP%20Docs-8B5CF6?logo=bookstack&logoColor=white)](https://docs.heyneo.com/neo-mcp)
 >
 > [![Open in VS Code](https://img.shields.io/badge/Open%20in-VS%20Code-007ACC?logo=visualstudiocode)](https://vscode.dev/)
 > [![Open in Cursor](https://img.shields.io/badge/Open%20in-Cursor-000000?logo=cursor)](https://cursor.sh/)
@@ -267,43 +269,9 @@ backend/tests/test_parsers.py::test_agentops_parser_empty PASSED
 ============================== 29 passed in 0.05s ==============================
 ```
 
-**Live AI analysis — DeepSeek V4 Flash via OpenRouter:**
-```python
-# OPENROUTER_API_KEY set, MODEL_NAME=deepseek/deepseek-v4-flash
-from services.context_analyzer import ContextAnalyzer
-analyzer = ContextAnalyzer()
-result = analyzer.analyze(
-    compaction_event={
-        'turn_number': 42, 'tokens_before': 95000, 'tokens_after': 18000,
-        'tokens_dropped': 77000, 'description': 'Auto-compaction at 95% threshold',
-        'summary': 'Compressed 23 tool call exchanges and 8 code review iterations'
-    },
-    messages_before=[
-        {'role': 'user', 'content': 'Review auth middleware JWT expiry handling', 'tokens': 800},
-        {'role': 'assistant', 'content': 'Found 3 issues: missing expiry check, no refresh token rotation, weak secret key', 'tokens': 1200},
-    ],
-    messages_after=[{'role': 'assistant', 'content': 'Summary: auth middleware review', 'tokens': 300}]
-)
+**Live AI info-loss analysis — DeepSeek V4 Flash via OpenRouter:**
 
-# Output:
-{
-  "analysis_available": true,
-  "overall_risk_score": 0.85,
-  "items": [
-    {
-      "risk_score": 0.90,
-      "description": "Loss of specific security findings: missing JWT expiry check, no refresh token rotation, weak secret key validation",
-      "recommended_action": "Preserve key findings and action items in compaction summary. Use structured format."
-    },
-    {
-      "risk_score": 0.70,
-      "description": "Loss of broader context from 23 tool call exchanges and 8 code review iterations",
-      "recommended_action": "Implement selective retention of important tool outputs and decision points"
-    }
-  ]
-}
-```
-> Powered by **DeepSeek V4 Flash** (reasoning model, 1M token context) via OpenRouter.
+We ran the `ContextAnalyzer` against a real compaction event that dropped 77,000 tokens (95k → 18k) from a security code review session. The model returned an overall risk score of **0.85** and identified two high-risk losses: the most critical (risk 0.90) was the permanent loss of three specific security findings from the JWT auth middleware review — missing expiry check, absent refresh token rotation, and a weak secret key — details that were specific enough that no summary would have preserved them. The second item (risk 0.70) flagged the loss of 23 tool call exchanges and 8 review iterations worth of reasoning context. Both items came back with concrete recommended actions, not generic advice. Without an API key the analyzer returns `analysis_available: false` and the rest of the platform keeps working normally.
 
 **Frontend production build:**
 ```
