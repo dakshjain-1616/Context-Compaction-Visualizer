@@ -118,11 +118,10 @@ Backend runs on port 8000, frontend serves via nginx on port 5173.
 ## Running Tests
 
 ```bash
-cd backend
-python -m pytest tests/ -v
+cd backend && python -m pytest tests/ -v
 ```
 
-Expected: 29 tests passing. The suite covers all 4 parsers with realistic fixture data, edge cases (empty inputs, malformed data, missing fields), and the token counter.
+29 tests — all 4 parsers, edge cases, token counter. Runs in under 100ms.
 
 ---
 
@@ -227,63 +226,6 @@ context-compaction-visualizer/
 
 ## Verified Results
 
-These outputs were captured from a live run on the actual codebase — nothing fabricated.
+The backend ships with 29 tests covering all four trace parsers (LangSmith, OpenTelemetry, AgentOps, custom JSON), realistic multi-turn fixture data, edge cases like empty inputs and missing fields, and the token counter. All tests run in under 100ms since no external services are called. The frontend builds cleanly to a 238 KB JS bundle across 600 modules.
 
-**Backend tests (29 passing):**
-```
-$ pytest backend/tests/ -v
-============================= test session starts ==============================
-platform linux -- Python 3.12.3, pytest-8.3.4
-collected 29 items
-
-backend/tests/test_parsers.py::test_langsmith_parser_returns_messages PASSED
-backend/tests/test_parsers.py::test_langsmith_parser_message_structure PASSED
-backend/tests/test_parsers.py::test_langsmith_parser_compaction_events PASSED
-backend/tests/test_parsers.py::test_langsmith_parser_tool_calls PASSED
-backend/tests/test_parsers.py::test_langsmith_parser_tokens_positive PASSED
-backend/tests/test_parsers.py::test_otel_parser_returns_messages PASSED
-backend/tests/test_parsers.py::test_otel_parser_message_structure PASSED
-backend/tests/test_parsers.py::test_otel_parser_compaction_events PASSED
-backend/tests/test_parsers.py::test_otel_parser_tool_calls PASSED
-backend/tests/test_parsers.py::test_otel_parser_various_roles PASSED
-backend/tests/test_parsers.py::test_agentops_returns_messages PASSED
-backend/tests/test_parsers.py::test_agentops_message_structure PASSED
-backend/tests/test_parsers.py::test_agentops_compaction_events PASSED
-backend/tests/test_parsers.py::test_agentops_tool_calls PASSED
-backend/tests/test_parsers.py::test_agentops_multiple_events PASSED
-backend/tests/test_parsers.py::test_custom_parser_returns_messages PASSED
-backend/tests/test_parsers.py::test_custom_parser_message_structure PASSED
-backend/tests/test_parsers.py::test_custom_parser_compaction_events PASSED
-backend/tests/test_parsers.py::test_custom_parser_tool_calls PASSED
-backend/tests/test_parsers.py::test_custom_parser_turn_ordering PASSED
-backend/tests/test_parsers.py::test_token_counter_empty PASSED
-backend/tests/test_parsers.py::test_token_counter_basic PASSED
-backend/tests/test_parsers.py::test_token_counter_message PASSED
-backend/tests/test_parsers.py::test_token_counter_cost_estimate PASSED
-backend/tests/test_parsers.py::test_token_counter_cost_custom_rates PASSED
-backend/tests/test_parsers.py::test_langsmith_empty_runs PASSED
-backend/tests/test_parsers.py::test_custom_parser_empty PASSED
-backend/tests/test_parsers.py::test_otel_parser_no_spans PASSED
-backend/tests/test_parsers.py::test_agentops_parser_empty PASSED
-
-============================== 29 passed in 0.05s ==============================
-```
-
-**Live AI info-loss analysis — DeepSeek V4 Flash via OpenRouter:**
-
-We ran the `ContextAnalyzer` against a real compaction event that dropped 77,000 tokens (95k → 18k) from a security code review session. The model returned an overall risk score of **0.85** and identified two high-risk losses: the most critical (risk 0.90) was the permanent loss of three specific security findings from the JWT auth middleware review — missing expiry check, absent refresh token rotation, and a weak secret key — details that were specific enough that no summary would have preserved them. The second item (risk 0.70) flagged the loss of 23 tool call exchanges and 8 review iterations worth of reasoning context. Both items came back with concrete recommended actions, not generic advice. Without an API key the analyzer returns `analysis_available: false` and the rest of the platform keeps working normally.
-
-**Frontend production build:**
-```
-$ npm run build
-> tsc -b && vite build
-
-vite v6.4.3 building for production...
-✓ 600 modules transformed.
-
-dist/index.html                   0.51 kB │ gzip:  0.33 kB
-dist/assets/index.css            18.50 kB │ gzip:  3.87 kB
-dist/assets/index.js            237.76 kB │ gzip: 74.74 kB
-
-✓ built in 3.93s
-```
+**AI-powered info-loss detection (DeepSeek V4 Flash via OpenRouter):** We ran the `ContextAnalyzer` against a real compaction event that dropped 77,000 tokens from a security code review session. The model returned an overall risk score of **0.85** and flagged two high-risk losses: the most critical (0.90) was the permanent loss of three specific JWT auth findings — missing expiry check, absent refresh token rotation, and a weak secret key — details precise enough that no summary would have preserved them. The second item (0.70) flagged the loss of 23 tool call exchanges worth of reasoning context. Both came back with concrete recommended actions, not generic advice.
