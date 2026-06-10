@@ -1,0 +1,167 @@
+{
+  "resource_spans": [
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "ai-agent-service"}},
+          {"key": "telemetry.sdk.name", "value": {"stringValue": "opentelemetry"}}
+        ]
+      },
+      "scope_spans": [
+        {
+          "scope": {
+            "name": "ai-agent-trace",
+            "version": "1.0.0"
+          },
+          "spans": [
+            {
+              "span_id": "span-001",
+              "trace_id": "trace-otel-001",
+              "name": "customer_support_agent",
+              "kind": 1,
+              "start_time": "2025-02-01T14:00:00Z",
+              "end_time": "2025-02-01T14:00:03Z",
+              "attributes": [
+                {"key": "turn_number", "value": {"intValue": "1"}},
+                {"key": "role", "value": {"stringValue": "system"}},
+                {"key": "content", "value": {"stringValue": "You are a customer support agent for Acme Corp. Help users with account, billing, and technical issues. Be concise and accurate."}},
+                {"key": "message", "value": {"stringValue": "You are a customer support agent for Acme Corp. Help users with account, billing, and technical issues. Be concise and accurate."}}
+              ],
+              "events": [],
+              "status": {"code": "OK"}
+            },
+            {
+              "span_id": "span-002",
+              "trace_id": "trace-otel-001",
+              "name": "user_query",
+              "kind": 1,
+              "start_time": "2025-02-01T14:00:05Z",
+              "end_time": "2025-02-01T14:00:05Z",
+              "attributes": [
+                {"key": "turn_number", "value": {"intValue": "1"}},
+                {"key": "role", "value": {"stringValue": "user"}},
+                {"key": "content", "value": {"stringValue": "I was charged twice for my subscription this month. My account number is ACM-78432. Can you help me get a refund for the duplicate charge?"}},
+                {"key": "message", "value": {"stringValue": "I was charged twice for my subscription this month. My account number is ACM-78432. Can you help me get a refund for the duplicate charge?"}}
+              ],
+              "events": [],
+              "status": {"code": "OK"}
+            },
+            {
+              "span_id": "span-003",
+              "trace_id": "trace-otel-001",
+              "name": "agent_response",
+              "kind": 1,
+              "start_time": "2025-02-01T14:00:06Z",
+              "end_time": "2025-02-01T14:00:09Z",
+              "attributes": [
+                {"key": "turn_number", "value": {"intValue": "1"}},
+                {"key": "role", "value": {"stringValue": "assistant"}},
+                {"key": "content", "value": {"stringValue": "I'm sorry to hear about the duplicate charge, John. Let me look up your account ACM-78432 and check the billing details to process a refund for you."}},
+                {"key": "message", "value": {"stringValue": "I'm sorry to hear about the duplicate charge, John. Let me look up your account ACM-78432 and check the billing details to process a refund for you."}}
+              ],
+              "events": [],
+              "status": {"code": "OK"}
+            },
+            {
+              "span_id": "span-004",
+              "trace_id": "trace-otel-001",
+              "name": "billing_tool.lookup_invoice",
+              "kind": 2,
+              "start_time": "2025-02-01T14:00:10Z",
+              "end_time": "2025-02-01T14:00:12Z",
+              "attributes": [
+                {"key": "turn_number", "value": {"intValue": "2"}},
+                {"key": "tool_name", "value": {"stringValue": "lookup_invoice"}},
+                {"key": "arguments", "value": {"stringValue": "{\"account_id\": \"ACM-78432\", \"month\": \"2025-01\"}"}},
+                {"key": "content", "value": {"stringValue": "Invoice lookup complete: Account ACM-78432 has two charges on Jan 15, 2025 - $49.99 and $49.99. One is a duplicate."}}
+              ],
+              "events": [
+                {
+                  "name": "tool_execution.completed",
+                  "attributes": [
+                    {"key": "tool", "value": {"stringValue": "lookup_invoice"}},
+                    {"key": "duration_ms", "value": {"intValue": "2100"}}
+                  ]
+                }
+              ],
+              "status": {"code": "OK"}
+            },
+            {
+              "span_id": "span-005",
+              "trace_id": "trace-otel-001",
+              "name": "billing_tool.process_refund",
+              "kind": 2,
+              "start_time": "2025-02-01T14:00:13Z",
+              "end_time": "2025-02-01T14:00:15Z",
+              "attributes": [
+                {"key": "turn_number", "value": {"intValue": "2"}},
+                {"key": "tool_name", "value": {"stringValue": "process_refund"}},
+                {"key": "arguments", "value": {"stringValue": "{\"invoice_id\": \"INV-2025-01-78432\", \"amount\": 49.99, \"reason\": \"duplicate_charge\"}"}},
+                {"key": "content", "value": {"stringValue": "Refund processed successfully: $49.99 will be returned to original payment method within 3-5 business days. Reference ID: REF-28473-01."}}
+              ],
+              "events": [],
+              "status": {"code": "OK"}
+            },
+            {
+              "span_id": "span-006",
+              "trace_id": "trace-otel-001",
+              "name": "context_compaction",
+              "kind": 2,
+              "start_time": "2025-02-01T14:00:16Z",
+              "end_time": "2025-02-01T14:00:16Z",
+              "attributes": [
+                {"key": "turn_number", "value": {"intValue": "2"}},
+                {"key": "context_compaction", "value": {"stringValue": "{\"tokens_before\": 1240, \"tokens_after\": 890, \"tokens_dropped\": 350, \"description\": \"Compressed invoice lookup details and system prompt into summary\", \"summary\": \"User ACM-78432 had duplicate charge. Found both charges. Processing refund.\"}"}}
+              ],
+              "events": [
+                {
+                  "name": "compaction.applied",
+                  "attributes": [
+                    {"key": "tokens_before", "value": {"stringValue": "1240"}},
+                    {"key": "tokens_after", "value": {"stringValue": "890"}},
+                    {"key": "tokens_dropped", "value": {"stringValue": "350"}},
+                    {"key": "description", "value": {"stringValue": "Compressed invoice lookup details and system prompt into summary"}},
+                    {"key": "summary", "value": {"stringValue": "User ACM-78432 had duplicate charge. Found both charges. Processing refund."}}
+                  ]
+                }
+              ],
+              "status": {"code": "OK"}
+            },
+            {
+              "span_id": "span-007",
+              "trace_id": "trace-otel-001",
+              "name": "agent_response",
+              "kind": 1,
+              "start_time": "2025-02-01T14:00:17Z",
+              "end_time": "2025-02-01T14:00:20Z",
+              "attributes": [
+                {"key": "turn_number", "value": {"intValue": "3"}},
+                {"key": "role", "value": {"stringValue": "assistant"}},
+                {"key": "content", "value": {"stringValue": "Great news! I've processed the refund for your duplicate charge. Here's a summary:\n\n- **Duplicate Amount:** $49.99\n- **Refund Status:** ✅ Processed\n- **Reference ID:** REF-28473-01\n- **Expected Credit:** 3-5 business days to your original payment method\n\nIs there anything else I can help you with regarding your account?"}},
+                {"key": "message", "value": {"stringValue": "Great news! I've processed the refund for your duplicate charge. Here's a summary:"}}
+              ],
+              "events": [],
+              "status": {"code": "OK"}
+            },
+            {
+              "span_id": "span-008",
+              "trace_id": "trace-otel-001",
+              "name": "user_feedback",
+              "kind": 1,
+              "start_time": "2025-02-01T14:00:22Z",
+              "end_time": "2025-02-01T14:00:22Z",
+              "attributes": [
+                {"key": "turn_number", "value": {"intValue": "3"}},
+                {"key": "role", "value": {"stringValue": "user"}},
+                {"key": "content", "value": {"stringValue": "Thank you! That was very helpful. Also, I'd like to upgrade my plan from Basic to Pro. Can you help with that too?"}},
+                {"key": "message", "value": {"stringValue": "Thank you! That was very helpful. Also, I'd like to upgrade my plan from Basic to Pro. Can you help with that too?"}}
+              ],
+              "events": [],
+              "status": {"code": "OK"}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

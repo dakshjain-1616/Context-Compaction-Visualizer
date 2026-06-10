@@ -1,0 +1,143 @@
+{
+  "trace_name": "Customer Onboarding Workflow",
+  "source_format": "custom",
+  "trace_id": "custom-trace-onboard-001",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a customer onboarding specialist for SaaS platform. Guide new users through setup, collect requirements, and configure their workspace. Be friendly and step-by-step.",
+      "turn_number": 0,
+      "tokens": 142,
+      "timestamp": "2025-03-10T09:00:00Z"
+    },
+    {
+      "role": "user",
+      "content": "Hi! I just signed up for the Enterprise plan. I need help setting up my workspace. Our company is Acme Financial Services and we have about 200 employees who need access.",
+      "turn_number": 1,
+      "tokens": 168,
+      "timestamp": "2025-03-10T09:01:00Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Welcome to the platform, Acme Financial Services! 🎉 I'd be happy to help you get set up. Let's start with the basics.\n\nFirst, I'll create your organization workspace. I see you're on the Enterprise plan - that gives you access to SSO, advanced analytics, and priority support.\n\nLet me begin setting up your workspace structure.",
+      "turn_number": 1,
+      "tokens": 198,
+      "timestamp": "2025-03-10T09:01:15Z"
+    },
+    {
+      "role": "assistant",
+      "content": "I've created the workspace for Acme Financial Services. Now I need to know a few things:\n\n1. **Team Structure**: How are your teams organized? (By department, project, or region?)\n2. **Permissions**: Do you need role-based access controls?\n3. **Integrations**: Which tools does your team use? (Slack, Jira, GitHub, etc.)",
+      "turn_number": 2,
+      "tokens": 215,
+      "timestamp": "2025-03-10T09:02:00Z"
+    },
+    {
+      "role": "user",
+      "content": "We're organized by department: Engineering, Finance, HR, and Operations. We definitely need role-based access - admins, managers, and regular users. We use Slack, Jira, and GitHub extensively.",
+      "turn_number": 2,
+      "tokens": 178,
+      "timestamp": "2025-03-10T09:03:00Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Perfect! Let me configure all of that:\n\n**Departments:** Engineering, Finance, HR, Operations\n**Roles:** Admin, Manager, User\n**Integrations:** Slack, Jira, GitHub\n\nLet me check if there are any existing configurations we need to be aware of.",
+      "turn_number": 3,
+      "tokens": 156,
+      "timestamp": "2025-03-10T09:03:15Z"
+    },
+    {
+      "role": "assistant",
+      "content": "I've completed the initial workspace configuration. Here's what's been set up:\n\n✅ Organization workspace created\n✅ 4 department teams configured\n✅ Role-based access (Admin/Manager/User) enabled\n✅ Slack integration initiated\n✅ Jira integration initiated\n✅ GitHub integration initiated\n\nNow I need to set up SSO. Do you use any identity provider (Okta, Azure AD, Google Workspace)?",
+      "turn_number": 4,
+      "tokens": 232,
+      "timestamp": "2025-03-10T09:04:00Z"
+    },
+    {
+      "role": "user",
+      "content": "We use Azure AD for SSO. Also, can you make sure that the Finance team has restricted access? They should only see their own department's data.",
+      "turn_number": 4,
+      "tokens": 145,
+      "timestamp": "2025-03-10T09:05:00Z"
+    },
+    {
+      "role": "assistant",
+      "content": "Great, Azure AD SSO is supported. Let me set that up along with the Finance team restrictions.\n\n**SSO Configuration:** Azure AD\n**Finance Restriction:** Data isolation enabled\n\nI'll also configure data isolation rules so cross-department visibility is restricted by default unless explicitly granted.",
+      "turn_number": 5,
+      "tokens": 172,
+      "timestamp": "2025-03-10T09:05:30Z"
+    },
+    {
+      "role": "assistant",
+      "content": "I've pushed a summary of what was accomplished during this onboarding:\n\n## Onboarding Summary\n**Organization:** Acme Financial Services (200 employees)\n**Plan:** Enterprise\n**Configured:**\n- Workspace with 4 departments\n- RBAC (Admin/Manager/User)\n- Slack, Jira, GitHub integrations\n- Azure AD SSO\n- Finance data isolation\n\n**Pending:**\n- User import from Azure AD (requires admin to trigger)\n- Custom branding setup\n- Initial project migration from legacy system\n\nYour workspace is ready for use! 🚀",
+      "turn_number": 6,
+      "tokens": 312,
+      "timestamp": "2025-03-10T09:06:00Z"
+    }
+  ],
+  "compaction_events": [
+    {
+      "turn_number": 3,
+      "tokens_before": 1120,
+      "tokens_after": 780,
+      "tokens_dropped": 340,
+      "description": "System prompt and initial greetings compressed to preserve space for configuration details",
+      "summary": "Onboarding Acme Financial Services (Enterprise, 200 employees). Setting up 4 departments, RBAC, Slack/Jira/GitHub integrations."
+    },
+    {
+      "turn_number": 5,
+      "tokens_before": 980,
+      "tokens_after": 720,
+      "tokens_dropped": 260,
+      "description": "Intermediate configuration steps and tool check outputs compressed",
+      "summary": "Previous config done: 4 depts, RBAC, integrations. Now configuring Azure AD SSO and Finance data isolation."
+    }
+  ],
+  "tool_calls": [
+    {
+      "turn_number": 2,
+      "tool_name": "create_workspace",
+      "arguments": {
+        "organization": "Acme Financial Services",
+        "plan": "enterprise",
+        "employee_count": 200
+      },
+      "result": "Workspace created successfully. ID: ws-acme-001"
+    },
+    {
+      "turn_number": 3,
+      "tool_name": "configure_teams",
+      "arguments": {
+        "teams": ["Engineering", "Finance", "HR", "Operations"],
+        "roles": ["admin", "manager", "user"]
+      },
+      "result": "Teams and roles configured. 4 teams, 3 permission levels created."
+    },
+    {
+      "turn_number": 3,
+      "tool_name": "setup_integration",
+      "arguments": {
+        "integrations": ["slack", "jira", "github"]
+      },
+      "result": "Integrations initiated. Slack OAuth token generated. Jira API key configured. GitHub App installed."
+    },
+    {
+      "turn_number": 5,
+      "tool_name": "configure_sso",
+      "arguments": {
+        "provider": "azure_ad",
+        "tenant": "acme-financials.onmicrosoft.com"
+      },
+      "result": "Azure AD SSO configured. SAML endpoints set up. Test connection successful."
+    },
+    {
+      "turn_number": 5,
+      "tool_name": "set_data_isolation",
+      "arguments": {
+        "department": "Finance",
+        "isolation_level": "strict",
+        "cross_visibility": false
+      },
+      "result": "Finance department data isolation enabled. Cross-department visibility restricted."
+    }
+  ]
+}

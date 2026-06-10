@@ -1,0 +1,156 @@
+{
+  "sessions": [
+    {
+      "session_id": "agentops-session-001",
+      "agent_id": "research-agent-v2",
+      "start_time": 1738396800,
+      "end_time": 1738397100,
+      "events": [
+        {
+          "event_type": "system_message",
+          "turn_number": 1,
+          "timestamp": 1738396800,
+          "params": {
+            "content": "You are a research agent. Your job is to gather information from multiple sources, analyze it, and produce comprehensive reports. Use the web search and document analysis tools available to you."
+          },
+          "results": {}
+        },
+        {
+          "event_type": "user_message",
+          "turn_number": 1,
+          "timestamp": 1738396810,
+          "params": {
+            "content": "I need a comprehensive market analysis for the electric vehicle battery market in Southeast Asia. Focus on 2024-2025 trends, key players, and regulatory landscape."
+          },
+          "results": {}
+        },
+        {
+          "event_type": "assistant_message",
+          "turn_number": 1,
+          "timestamp": 1738396820,
+          "params": {
+            "content": "I'll research the EV battery market in Southeast Asia. Let me start by gathering data from multiple sources covering market size, key players like CATL and LG Energy Solution, and the regulatory landscape across Thailand, Indonesia, and Vietnam."
+          },
+          "results": {}
+        },
+        {
+          "event_type": "tool_execution",
+          "turn_number": 2,
+          "timestamp": 1738396830,
+          "params": {
+            "name": "web_search",
+            "query": "Southeast Asia EV battery market size 2024 2025 trends",
+            "max_results": 10
+          },
+          "results": {
+            "summary": "Found 8 relevant sources. Market size estimated at $4.2B in 2024, projected to reach $12.8B by 2027 (CAGR 25.3%). Key markets: Thailand (45%), Indonesia (30%), Vietnam (15%)."
+          }
+        },
+        {
+          "event_type": "tool_execution",
+          "turn_number": 2,
+          "timestamp": 1738396845,
+          "params": {
+            "name": "web_search",
+            "query": "CATL LG Energy Solution Southeast Asia battery factory investments 2024",
+            "max_results": 10
+          },
+          "results": {
+            "summary": "CATL investing $2B in Indonesia nickel processing and battery plant. LG ES building $1.5B factory in Indonesia. BYD opening $500M plant in Thailand. Panasonic expanding in Vietnam."
+          }
+        },
+        {
+          "event_type": "compaction_event",
+          "turn_number": 2,
+          "timestamp": 1738396850,
+          "params": {
+            "tokens_before": 2150,
+            "tokens_after": 1450,
+            "dropped_tokens": 700,
+            "description": "Initial search queries consolidated and raw search results summarized",
+            "summary": "EV battery market SEA: $4.2B (2024) -> $12.8B (2027). Key players investing: CATL ($2B Indonesia), LG ES ($1.5B Indonesia), BYD ($500M Thailand). Top markets: Thailand, Indonesia, Vietnam."
+          }
+        },
+        {
+          "event_type": "tool_execution",
+          "turn_number": 3,
+          "timestamp": 1738396860,
+          "params": {
+            "name": "web_search",
+            "query": "Thailand EV battery regulations incentives 2025",
+            "max_results": 8
+          },
+          "results": {
+            "summary": "Thailand's EV3.5 incentive package: $3,000 subsidy per EV, battery import duty exemptions until 2026. Mandatory local battery production by 2027 for tax breaks. 30x30 policy: 30% EV production by 2030."
+          }
+        },
+        {
+          "event_type": "tool_execution",
+          "turn_number": 3,
+          "timestamp": 1738396870,
+          "params": {
+            "name": "web_search",
+            "query": "Indonesia nickel battery regulation downstreaming policy",
+            "max_results": 8
+          },
+          "results": {
+            "summary": "Indonesia's nickel downstream policy mandates domestic processing. Ban on raw nickel ore exports since 2020. Tax holidays for battery manufacturers. Target: become top 3 global battery producer by 2027."
+          }
+        },
+        {
+          "event_type": "assistant_message",
+          "turn_number": 3,
+          "timestamp": 1738396880,
+          "params": {
+            "content": "Excellent! I've gathered substantial data on regulations. Thailand offers strong incentives through EV3.5 package with $3,000 subsidies, while Indonesia is leveraging its nickel资源优势 (resource advantage) with mandatory domestic processing. Vietnam is emerging with growing supplier ecosystem."
+          },
+          "results": {}
+        },
+        {
+          "event_type": "compaction_event",
+          "turn_number": 3,
+          "timestamp": 1738396885,
+          "params": {
+            "tokens_before": 1850,
+            "tokens_after": 1250,
+            "dropped_tokens": 600,
+            "description": "Raw search quotes and intermediate reasoning compressed",
+            "summary": "Regulatory landscape: Thailand (EV3.5 subsidies, local production req by 2027), Indonesia (nickel downstreaming, tax holidays), Vietnam (emerging ecosystem)."
+          }
+        },
+        {
+          "event_type": "tool_execution",
+          "turn_number": 4,
+          "timestamp": 1738396895,
+          "params": {
+            "name": "web_search",
+            "query": "Southeast Asia battery supply chain raw materials lithium nickel 2025",
+            "max_results": 8
+          },
+          "results": {
+            "summary": "Indonesia dominates nickel supply (22M tons reserves). Philippines key nickel supplier. Australia and Chile supply lithium to region. Graphite anode production centered in China but shifting to Vietnam."
+          }
+        },
+        {
+          "event_type": "assistant_message",
+          "turn_number": 4,
+          "timestamp": 1738396905,
+          "params": {
+            "content": "Let me compile the final comprehensive market analysis report with all the gathered data covering market sizing, competitive landscape, regulatory environment, and supply chain dynamics."
+          },
+          "results": {}
+        },
+        {
+          "event_type": "assistant_message",
+          "turn_number": 5,
+          "timestamp": 1738396920,
+          "params": {
+            "content": "## EV Battery Market Analysis: Southeast Asia (2024-2025)\n\n### Market Overview\n- Market size: $4.2B (2024), projected $12.8B (2027)\n- CAGR: 25.3%\n- Dominant markets: Thailand (45%), Indonesia (30%), Vietnam (15%)\n\n### Key Players & Investments\n| Company | Investment | Location | Focus |\n|---------|-----------|----------|-------|\n| CATL | $2B | Indonesia | Nickel processing + battery plant |\n| LG Energy Solution | $1.5B | Indonesia | Battery cell manufacturing |\n| BYD | $500M | Thailand | EV assembly + battery pack |\n| Panasonic | N/A | Vietnam | Battery component expansion |\n\n### Regulatory Landscape\n- **Thailand**: EV3.5 incentives, 30x30 policy, $3K subsidies\n- **Indonesia**: Nickel downstreaming, tax holidays, export ban\n- **Vietnam**: Growing incentives, supplier ecosystem development\n\n### Supply Chain\n- Nickel: Indonesia (22M tons reserves)\n- Lithium: Imported from Australia/Chile\n- Manufacturing shifting to Vietnam for anode materials\n\n### Recommendations\n1. Prioritize Thailand for EV assembly operations\n2. Partner with Indonesian nickel processors for vertical integration\n3. Monitor Vietnam as emerging low-cost manufacturing hub\n4. Prepare for 2027 local content requirements",
+            "token_count": 412
+          },
+          "results": {}
+        }
+      ]
+    }
+  ]
+}

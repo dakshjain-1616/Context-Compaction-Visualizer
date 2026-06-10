@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/api/client.ts","./src/components/ComparativeView.tsx","./src/components/ContextTimeline.tsx","./src/components/InfoLossDetector.tsx","./src/components/SessionReplay.tsx","./src/components/TokenAnalytics.tsx","./src/components/TraceUploader.tsx","./src/hooks/useD3.ts","./src/types/index.ts"],"version":"5.9.3"}

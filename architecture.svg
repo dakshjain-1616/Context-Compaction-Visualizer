@@ -1,0 +1,167 @@
+<svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F0A1E"/>
+      <stop offset="100%" stop-color="#1A1035"/>
+    </linearGradient>
+    <linearGradient id="fe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#DB2777"/>
+    </linearGradient>
+    <linearGradient id="be" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#0891B2"/>
+    </linearGradient>
+    <linearGradient id="parse" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="ai" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <filter id="s"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.5"/></filter>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="600" fill="url(#bg)"/>
+
+  <!-- Starfield dots -->
+  <g fill="#2D1B69" opacity="0.8">
+    <circle cx="80" cy="120" r="1.5"/><circle cx="820" cy="60" r="1.5"/><circle cx="40" cy="300" r="1"/>
+    <circle cx="860" cy="350" r="1.5"/><circle cx="200" cy="560" r="1"/><circle cx="700" cy="540" r="1.5"/>
+  </g>
+
+  <!-- Title -->
+  <text x="450" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#F0ABFC" letter-spacing="0.5">Context Compaction Visualizer</text>
+  <text x="450" y="56" text-anchor="middle" font-size="11" fill="#6D28D9">D3.js Timeline · 4 Trace Parsers · Session Replay · Token Analytics · Claude Info Loss</text>
+  <line x1="80" y1="66" x2="820" y2="66" stroke="#2D1B69" stroke-width="1.5"/>
+
+  <!-- FRONTEND LAYER -->
+  <rect x="30" y="76" width="840" height="115" rx="12" fill="#1A0A30" stroke="#EC4899" stroke-width="1.5" filter="url(#s)"/>
+  <rect x="30" y="76" width="840" height="30" rx="12" fill="url(#fe)" opacity="0.85"/>
+  <rect x="30" y="94" width="840" height="12" fill="url(#fe)" opacity="0.85"/>
+  <text x="450" y="95" text-anchor="middle" font-size="12" font-weight="700" fill="white" letter-spacing="2">BROWSER  —  React 18 + D3.js + Tailwind + Vite</text>
+
+  <rect x="48" y="117" width="125" height="60" rx="7" fill="#4A0E2E" stroke="#F9A8D4" stroke-width="1"/>
+  <text x="110" y="134" text-anchor="middle" font-size="9.5" font-weight="600" fill="#FBCFE8">TraceUploader</text>
+  <text x="110" y="148" text-anchor="middle" font-size="8" fill="#FDE8F0">Drag-drop + format</text>
+  <text x="110" y="160" text-anchor="middle" font-size="8" fill="#FDE8F0">LangSmith/OTEL/</text>
+  <text x="110" y="172" text-anchor="middle" font-size="8" fill="#FDE8F0">AgentOps/Custom</text>
+
+  <rect x="188" y="117" width="135" height="60" rx="7" fill="#4A0E2E" stroke="#F9A8D4" stroke-width="1"/>
+  <text x="255" y="134" text-anchor="middle" font-size="9.5" font-weight="600" fill="#FBCFE8">ContextTimeline</text>
+  <text x="255" y="148" text-anchor="middle" font-size="8" fill="#FDE8F0">D3 stacked bar chart</text>
+  <text x="255" y="160" text-anchor="middle" font-size="8" fill="#FDE8F0">7541 chars of D3</text>
+  <text x="255" y="172" text-anchor="middle" font-size="8" fill="#FDE8F0">useD3 hook lifecycle</text>
+
+  <rect x="338" y="117" width="130" height="60" rx="7" fill="#4A0E2E" stroke="#F9A8D4" stroke-width="1"/>
+  <text x="403" y="134" text-anchor="middle" font-size="9.5" font-weight="600" fill="#FBCFE8">SessionReplay</text>
+  <text x="403" y="148" text-anchor="middle" font-size="8" fill="#FDE8F0">Turn navigation</text>
+  <text x="403" y="160" text-anchor="middle" font-size="8" fill="#FDE8F0">Context diff render</text>
+  <text x="403" y="172" text-anchor="middle" font-size="8" fill="#FDE8F0">Compaction events</text>
+
+  <rect x="483" y="117" width="130" height="60" rx="7" fill="#4A0E2E" stroke="#F9A8D4" stroke-width="1"/>
+  <text x="548" y="134" text-anchor="middle" font-size="9.5" font-weight="600" fill="#FBCFE8">TokenAnalytics</text>
+  <text x="548" y="148" text-anchor="middle" font-size="8" fill="#FDE8F0">Cost estimates</text>
+  <text x="548" y="160" text-anchor="middle" font-size="8" fill="#FDE8F0">$3/M in · $15/M out</text>
+  <text x="548" y="172" text-anchor="middle" font-size="8" fill="#FDE8F0">D3 line + bar charts</text>
+
+  <rect x="628" y="117" width="130" height="60" rx="7" fill="#4A0E2E" stroke="#F9A8D4" stroke-width="1"/>
+  <text x="693" y="134" text-anchor="middle" font-size="9.5" font-weight="600" fill="#FBCFE8">InfoLossDetector</text>
+  <text x="693" y="148" text-anchor="middle" font-size="8" fill="#FDE8F0">Claude risk scores</text>
+  <text x="693" y="160" text-anchor="middle" font-size="8" fill="#FDE8F0">Graceful no-key</text>
+  <text x="693" y="172" text-anchor="middle" font-size="8" fill="#FDE8F0">fallback mode</text>
+
+  <rect x="773" y="117" width="83" height="60" rx="7" fill="#4A0E2E" stroke="#F9A8D4" stroke-width="1"/>
+  <text x="814" y="134" text-anchor="middle" font-size="9.5" font-weight="600" fill="#FBCFE8">Comparative</text>
+  <text x="814" y="148" text-anchor="middle" font-size="8" fill="#FDE8F0">View</text>
+  <text x="814" y="160" text-anchor="middle" font-size="8" fill="#FDE8F0">Side-by-side</text>
+  <text x="814" y="172" text-anchor="middle" font-size="8" fill="#FDE8F0">traces compare</text>
+
+  <!-- Arrow -->
+  <line x1="450" y1="193" x2="450" y2="216" stroke="#64748B" stroke-width="2" marker-end="url(#arr)" stroke-dasharray="4,2"/>
+  <rect x="355" y="196" width="190" height="16" rx="8" fill="#0F0A1E"/>
+  <text x="450" y="207" text-anchor="middle" font-size="9" fill="#64748B">HTTP · file upload · 7 REST endpoints</text>
+
+  <!-- BACKEND LAYER -->
+  <rect x="30" y="218" width="840" height="110" rx="12" fill="#07202A" stroke="#06B6D4" stroke-width="1.5" filter="url(#s)"/>
+  <rect x="30" y="218" width="840" height="30" rx="12" fill="url(#be)" opacity="0.85"/>
+  <rect x="30" y="236" width="840" height="12" fill="url(#be)" opacity="0.85"/>
+  <text x="450" y="237" text-anchor="middle" font-size="12" font-weight="700" fill="white" letter-spacing="2">FASTAPI BACKEND  —  Python 3.11+ · SQLAlchemy · SQLite</text>
+
+  <rect x="50" y="258" width="185" height="58" rx="8" fill="#0A3040" stroke="#67E8F9" stroke-width="1"/>
+  <text x="142" y="274" text-anchor="middle" font-size="10" font-weight="700" fill="#A5F3FC">7 REST Endpoints</text>
+  <text x="142" y="288" text-anchor="middle" font-size="8" fill="#CFFAFE">POST /api/traces/upload</text>
+  <text x="142" y="300" text-anchor="middle" font-size="8" fill="#CFFAFE">GET  /api/traces/{id}/timeline</text>
+  <text x="142" y="312" text-anchor="middle" font-size="8" fill="#CFFAFE">GET  /api/traces/{id}/replay?turn=N</text>
+
+  <rect x="250" y="258" width="185" height="58" rx="8" fill="#0A3040" stroke="#67E8F9" stroke-width="1"/>
+  <text x="342" y="274" text-anchor="middle" font-size="10" font-weight="700" fill="#A5F3FC">token_counter.py</text>
+  <text x="342" y="288" text-anchor="middle" font-size="8" fill="#CFFAFE">4-chars/token approx</text>
+  <text x="342" y="300" text-anchor="middle" font-size="8" fill="#CFFAFE">Cost calc constants</text>
+  <text x="342" y="312" text-anchor="middle" font-size="8" fill="#CFFAFE">Compression ratio stats</text>
+
+  <rect x="450" y="258" width="185" height="58" rx="8" fill="#0A3040" stroke="#67E8F9" stroke-width="1"/>
+  <text x="542" y="274" text-anchor="middle" font-size="10" font-weight="700" fill="#A5F3FC">context_analyzer.py</text>
+  <text x="542" y="288" text-anchor="middle" font-size="8" fill="#CFFAFE">Claude info loss scoring</text>
+  <text x="542" y="300" text-anchor="middle" font-size="8" fill="#CFFAFE">No-key graceful fallback</text>
+  <text x="542" y="312" text-anchor="middle" font-size="8" fill="#CFFAFE">analysis_available flag</text>
+
+  <rect x="650" y="258" width="185" height="58" rx="8" fill="#0A3040" stroke="#67E8F9" stroke-width="1"/>
+  <text x="742" y="274" text-anchor="middle" font-size="10" font-weight="700" fill="#A5F3FC">SQLite Database</text>
+  <text x="742" y="288" text-anchor="middle" font-size="8" fill="#CFFAFE">Trace model</text>
+  <text x="742" y="300" text-anchor="middle" font-size="8" fill="#CFFAFE">Message model</text>
+  <text x="742" y="312" text-anchor="middle" font-size="8" fill="#CFFAFE">CompactionEvent model</text>
+
+  <!-- Arrow to parsers -->
+  <line x1="450" y1="330" x2="450" y2="354" stroke="#64748B" stroke-width="2" marker-end="url(#arr)" stroke-dasharray="4,2"/>
+  <rect x="340" y="333" width="220" height="16" rx="8" fill="#0F0A1E"/>
+  <text x="450" y="344" text-anchor="middle" font-size="9" fill="#64748B">File content → Normalized trace</text>
+
+  <!-- PARSERS LAYER -->
+  <rect x="30" y="356" width="840" height="105" rx="12" fill="#082010" stroke="#10B981" stroke-width="1.5" filter="url(#s)"/>
+  <rect x="30" y="356" width="840" height="30" rx="12" fill="url(#parse)" opacity="0.85"/>
+  <rect x="30" y="374" width="840" height="12" fill="url(#parse)" opacity="0.85"/>
+  <text x="450" y="375" text-anchor="middle" font-size="12" font-weight="700" fill="white" letter-spacing="2">TRACE PARSERS  —  Shared Normalized Output Format</text>
+
+  <rect x="60" y="395" width="175" height="52" rx="8" fill="#052E16" stroke="#6EE7B7" stroke-width="1"/>
+  <text x="147" y="411" text-anchor="middle" font-size="10" font-weight="600" fill="#A7F3D0">LangSmith Parser</text>
+  <text x="147" y="425" text-anchor="middle" font-size="8" fill="#D1FAE5">Runs + chain events</text>
+  <text x="147" y="437" text-anchor="middle" font-size="8" fill="#D1FAE5">usage_metadata tokens</text>
+
+  <rect x="255" y="395" width="175" height="52" rx="8" fill="#052E16" stroke="#6EE7B7" stroke-width="1"/>
+  <text x="342" y="411" text-anchor="middle" font-size="10" font-weight="600" fill="#A7F3D0">OTEL Parser</text>
+  <text x="342" y="425" text-anchor="middle" font-size="8" fill="#D1FAE5">Span tree traversal</text>
+  <text x="342" y="437" text-anchor="middle" font-size="8" fill="#D1FAE5">compress/summarize spans</text>
+
+  <rect x="450" y="395" width="175" height="52" rx="8" fill="#052E16" stroke="#6EE7B7" stroke-width="1"/>
+  <text x="537" y="411" text-anchor="middle" font-size="10" font-weight="600" fill="#A7F3D0">AgentOps Parser</text>
+  <text x="537" y="425" text-anchor="middle" font-size="8" fill="#D1FAE5">Session event structure</text>
+  <text x="537" y="437" text-anchor="middle" font-size="8" fill="#D1FAE5">Role normalization</text>
+
+  <rect x="645" y="395" width="215" height="52" rx="8" fill="#052E16" stroke="#6EE7B7" stroke-width="1"/>
+  <text x="752" y="411" text-anchor="middle" font-size="10" font-weight="600" fill="#A7F3D0">Custom JSON Parser</text>
+  <text x="752" y="425" text-anchor="middle" font-size="8" fill="#D1FAE5">messages[] + role + content</text>
+  <text x="752" y="437" text-anchor="middle" font-size="8" fill="#D1FAE5">type:compaction events</text>
+
+  <!-- Arrow to Claude -->
+  <line x1="550" y1="462" x2="550" y2="488" stroke="#64748B" stroke-width="2" marker-end="url(#arr)" stroke-dasharray="4,2"/>
+  <rect x="430" y="465" width="240" height="16" rx="8" fill="#0F0A1E"/>
+  <text x="550" y="476" text-anchor="middle" font-size="9" fill="#64748B">Context + message sample → risk score</text>
+
+  <!-- CLAUDE -->
+  <rect x="150" y="490" width="600" height="54" rx="12" fill="#1A1040" stroke="#8B5CF6" stroke-width="1.5" filter="url(#s)"/>
+  <text x="450" y="512" text-anchor="middle" font-size="13" font-weight="700" fill="#DDD6FE">Anthropic API  —  claude-sonnet-4-20250514</text>
+  <text x="450" y="530" text-anchor="middle" font-size="9" fill="#A78BFA">Optional · Info loss analysis · Risk scoring · analysis_available: false fallback</text>
+
+  <!-- Footer -->
+  <rect x="30" y="554" width="840" height="32" rx="6" fill="#07070F" stroke="#1E1050" stroke-width="1"/>
+  <circle cx="60" cy="570" r="5" fill="#EC4899"/><text x="74" y="574" font-size="9" fill="#64748B">Frontend (D3)</text>
+  <circle cx="175" cy="570" r="5" fill="#06B6D4"/><text x="189" y="574" font-size="9" fill="#64748B">Backend</text>
+  <circle cx="265" cy="570" r="5" fill="#10B981"/><text x="279" y="574" font-size="9" fill="#64748B">Parsers</text>
+  <circle cx="355" cy="570" r="5" fill="#8B5CF6"/><text x="369" y="574" font-size="9" fill="#64748B">Anthropic API</text>
+  <text x="600" y="574" font-size="9" fill="#334155">29/29 pytest · 237KB bundle · Docker nginx</text>
+</svg>

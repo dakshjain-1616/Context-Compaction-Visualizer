@@ -1,0 +1,8 @@
+fastapi==0.115.6
+uvicorn==0.34.0
+sqlalchemy==2.0.36
+pydantic==2.10.3
+python-multipart==0.0.19
+anthropic==0.47.1
+pytest==8.3.4
+httpx==0.28.1
